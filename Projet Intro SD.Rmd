@@ -1,0 +1,106 @@
+---
+title: "Proposition de projet"
+author: "Amal BELEM <br>
+         Doriane SIDIBE"
+date : 
+         
+output: html_document
+---
+
+```{r load-packages, warning=FALSE}
+library(tidyverse)
+library(knitr)
+```
+
+
+```{r chargement des donnees, echo= FALSE}
+Cancer <- read.csv("C:/Users/belem/Downloads/archive/cancer-risk-factors.csv")
+View(Cancer)
+```
+
+
+## 1.Introduction
+
+Chaque année, le mois d’octobre est dédié à la lutte contre le cancer du sein à travers la campagne Octobre Rose. Cette période de sensibilisation met en lumière l’importance du dépistage précoce et de la prévention face à une maladie qui touche des millions de personnes dans le monde.
+
+C’est dans ce contexte que nous avons choisi d’étudier le jeu de données “Cancer Risk Factors” disponible sur Kaggle, qui regroupe plusieurs variables liées aux habitudes de vie, aux facteurs environnementaux susceptibles d’influencer le risque de cancer.
+
+L’analyse de ces données permet de mieux comprendre les facteurs de risque les plus déterminants et d’explorer dans quelle mesure la science des données peut contribuer à la prévention et à la prise de décision en santé publique.
+
+Nos principales questions de recherche sont les suivantes :
+
+    1.Quels sont les facteurs les plus associés au risque de développer un cancer ?
+    2.Comment ces facteurs interagissent-ils entre eux (âge, tabagisme, alimentation, etc.) ?
+    3.Peut-on prédire le risque de cancer à partir de ces données ?
+    4.Comment ces analyses peuvent-elles soutenir les campagnes de prévention, notamment celles d’Octobre Rose ?
+    5....
+    
+
+
+## 2.Les données
+
+#Description des données
+
+Le jeu de donnée que nous utilisons pour cette étude se nomme **"Ensemble de donné".** il est disponible via le lien suivant : 
+*https://www.kaggle.com/datasets/tarekmasryo/cancer-risk-factors-dataset?resource=download*
+
+La base de donnée a été publié le 06 Octobre 2025 par le scientifique Tarek Masryo. Il compte 5747 vues pour 1320 téléchargements.
+
+#Le nombre d'enregistrements
+```{r les-enregistrements, echo=FALSE}
+nrow(Cancer)
+```
+Le jeu de données comprend *`r nrow(Cancer)`* enregistrements collectés à partir de diverses sources, notamment des enquêtes, des offres d'emploi et des archives publiques.
+ 
+
+#Les variables 
+```{r les-variables , echo = FALSE}
+ncol(Cancer)
+glimpse(Cancer)
+colnames(Cancer)
+
+```
+Notre jeu contient *`r ncol(Cancer)`* variables. 
+
+
+
+## 3.Plan d'analyse de données
+
+1. **Préparation et exploration des données :**
+
+-Nettoyage des données :Élimination ou imputation des valeurs manquantes ;Suppression des variables inutiles ou redondantes (ex : identifiants, codes internes) ; Vérification du type des variables (numériques, catégorielles).
+
+-Statistiques descriptives : Calcul des valeurs moyennes, médianes, minimums et maximums pour chaque facteur de risque (âge, IMC, consommation d’alcool, etc.) ; Identification des valeurs extrêmes et anomalies potentielles.
+
+-Visualisations de distribution : Diagrammes de dispersion, histogrammes et boîtes à moustaches pour observer la répartition des variables et détecter les tendances générales.
+
+2. **Analyse des facteurs de risque en fonction des variables sociodémographiques: **
+
+-Étude de l’impact de l’âge, du sexe, et du niveau de vie sur les différents risques de cancer ;
+
+-Analyse des habitudes de vie (tabac, alimentation, activité physique) ;
+
+-Comparaison des facteurs médicaux (antécédents familiaux, IMC, cholestérol, tension artérielle, etc.) ;
+
+-Observation d’éventuelles différences régionales ou culturelles dans les comportements à risque.
+
+3. **Études croisées et corrélations: **
+
+-Analyse croisée entre les différentes variables : ex : consommation d’alcool vs tabagisme, IMC vs activité physique, etc. ;
+
+-Calcul des coefficients de corrélation pour évaluer la force et le sens des relations ;
+
+-Visualisation des corrélations à l’aide de matrices de chaleur (heatmaps) ;
+
+-Étude des droites de corrélation linéaire entre certaines variables continues.
+
+4. **Modélisation statistique et prédictive: **
+
+-Mise en place d’un modèle de régression logistique ou linéaire pour prédire la probabilité de développer un cancer à partir des facteurs identifiés ;
+
+-Test de modèles d’apprentissage automatique simples (ex : régression, arbre de décision) ;
+
+-Évaluation des performances (exactitude, précision, rappel, courbe ROC) ;
+
+-Interprétation des résultats et identification des facteurs les plus déterminants.
+
